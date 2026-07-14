@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Paper, not pure white — warm off-white with a hint of texture-readiness */
+  --background: #F7F5EF;
+  --foreground: #171717;
+
+  /* Surface tokens for elevation (cards sit ABOVE background, need contrast) */
+  --surface: #FFFFFF;
+  --surface-raised: #FFFFFF;
+  --ledger-ink: #0B1220;
+  --ledger-ink-raised: #131C2B;
+
+  /* Accent tokens - kept consistent across modes, only intensity shifts */
+  --money-green: #146B5C;
+  --money-green-glow: rgba(20, 107, 92, 0.18);
+  --brick-red: #A23B2E;
+  --brick-red-glow: rgba(162, 59, 46, 0.16);
+  --gold: #C9A227;
+  --gold-glow: rgba(201, 162, 39, 0.16);
+  --blue: #3B5FCB;
+  --blue-glow: rgba(59, 95, 203, 0.16);
+
+  /* Shadow recipes — layered, not single flat drop-shadows */
+  --shadow-sm: 0 1px 2px rgba(11, 18, 32, 0.04), 0 1px 1px rgba(11, 18, 32, 0.03);
+  --shadow-md: 0 4px 12px rgba(11, 18, 32, 0.06), 0 1px 3px rgba(11, 18, 32, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --shadow-lg: 0 12px 32px rgba(11, 18, 32, 0.08), 0 2px 8px rgba(11, 18, 32, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --shadow-hero: 0 20px 50px -12px rgba(11, 18, 32, 0.35), 0 8px 16px -8px rgba(11, 18, 32, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.dark {
+  /* Dark isn't #030303 flat — a slightly warm charcoal-navy reads richer */
+  --background: #0D1119;
+  --foreground: #EDEDED;
+
+  --surface: #151B26;
+  --surface-raised: #1A2130;
+  --ledger-ink: #05070C;
+  --ledger-ink-raised: #0A0F18;
+
+  --money-green: #3ED9BE;
+  --money-green-glow: rgba(62, 217, 190, 0.12);
+  --brick-red: #F0897A;
+  --brick-red-glow: rgba(240, 137, 122, 0.12);
+  --gold: #E0BE5A;
+  --gold-glow: rgba(224, 190, 90, 0.12);
+  --blue: #8FA9F5;
+  --blue-glow: rgba(143, 169, 245, 0.12);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-hero: 0 24px 60px -12px rgba(0, 0, 0, 0.6), 0 8px 20px -8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-ledger-ink: var(--ledger-ink);
+  --color-money-green: var(--money-green);
+  --color-brick-red: var(--brick-red);
+  --color-gold: var(--gold);
+  --color-blue-accent: var(--blue);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  /* Subtle paper/noise grain so flat fills don't look like solid CSS color */
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% -10%, var(--money-green-glow), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 0%, var(--blue-glow), transparent);
+  background-attachment: fixed;
+}
+
+/* Reusable elevation classes — layered shadow + inset highlight = depth, not flat */
+@layer utilities {
+  .elevate-sm { box-shadow: var(--shadow-sm); }
+  .elevate-md { box-shadow: var(--shadow-md); }
+  .elevate-lg { box-shadow: var(--shadow-lg); }
+  .elevate-hero { box-shadow: var(--shadow-hero); }
+
+  /* Grain texture overlay - apply to any relative-positioned container */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-slate-200 rounded-full dark:bg-white/10;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: var(--range-thumb, var(--money-green));
+    border: 3px solid var(--surface);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    margin-top: 0;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: var(--range-thumb, var(--money-green));
+    border: 3px solid var(--surface);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+  }
+  input[type="range"]::-moz-range-track,
+  input[type="range"]::-webkit-slider-runnable-track {
+    background: transparent;
+  }
+
+  @keyframes checkmark {
+    0% { stroke-dasharray: 24; stroke-dashoffset: 24; opacity: 0; }
+    30% { opacity: 1; }
+    100% { stroke-dasharray: 24; stroke-dashoffset: 0; opacity: 1; }
+  }
+}
