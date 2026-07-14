@@ -62,8 +62,8 @@
         return NextResponse.redirect(new URL('/home', request.url))
       }
 
-      if ((role === 'staff' || role === 'a  dmin') && isBorrowerArea) {
-        return NextResponse.redirect(new URL('/dashboard', request.url))
+if ((role === 'staff' || role === 'admin') && isBorrowerArea) {
+          return NextResponse.redirect(new URL('/dashboard', request.url))
       }
 
       // Quick-unlock gate: borrowers hitting their protected area need an
