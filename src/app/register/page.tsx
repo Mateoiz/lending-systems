@@ -165,6 +165,8 @@ function Field({ label, required = true, optional = false, error, hint, rightEl,
 // ─── Processing Overlay ───────────────────────────────────────────────────────
 
 function ProcessingOverlay({ onDone }: { onDone: () => void }) {
+  const [consentTouched, setConsentTouched] = useState(false)
+
   const [stepIndex, setStepIndex]   = useState(0)
   const [doneSteps, setDoneSteps]   = useState<number[]>([])
   const [finished, setFinished]     = useState(false)
@@ -276,6 +278,7 @@ const CARD_BORDER = 'rgba(255,255,255,0.085)'
 
 export default function RegisterPage() {
   const router = useRouter()
+const [consentTouched, setConsentTouched] = useState(false)
 
   // Global states
   const [error, setError]               = useState<string | null>(null)
@@ -459,6 +462,7 @@ export default function RegisterPage() {
 
     const hasErrors = Object.values(newErrors).some(Boolean)
     if (hasErrors || !form.dataPrivacyConsent || !form.creditCheckConsent) {
+      setConsentTouched(true)
       setError(!form.dataPrivacyConsent || !form.creditCheckConsent
         ? 'You must agree to both consent statements to proceed.'
         : 'Please fix the errors above before submitting.')
@@ -466,10 +470,22 @@ export default function RegisterPage() {
       return
     }
 
-    setSubmitting(true); setError(null)
-    const result = await registerBorrower(form as RegisterPayload)
-    if (result?.error) { setError(result.error); setSubmitting(false); window.scrollTo({ top: 0, behavior: 'smooth' }); return }
-    if (result?.success) setShowProcessing(true)
+// replace the bottom of handleSubmit:
+setSubmitting(true); setError(null)
+try {
+  const result = await registerBorrower(form as RegisterPayload)
+  if (result?.error) {
+    setError(result.error)
+    setSubmitting(false)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    return
+  }
+  if (result?.success) setShowProcessing(true)
+} catch (err) {
+  setError('Something went wrong. Please try again.')
+  setSubmitting(false)
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
   }
 
   const age = calcAge(form.dateOfBirth ?? '')
@@ -594,7 +610,8 @@ export default function RegisterPage() {
             <Section title="1. Account Credentials" desc="These details will be used to log into your borrower portal.">
               <div className="space-y-5">
                 <Field label="Full Legal Name" error={touched.fullName ? fieldErrors.fullName : undefined}
-                  hint="Enter your name exactly as it appears on your government-issued ID">
+                  hint="Used as your account display name — legal name fields follow below"
+>
                   <div className="relative">
                     <input type="text" maxLength={100} className={ic('fullName')}
                       value={form.fullName ?? ''} placeholder="Juan Rizal Dela Cruz"
@@ -923,9 +940,13 @@ export default function RegisterPage() {
                   },
                 ].map(({ key, title, body }) => (
                   <label key={key} className="flex items-start gap-4 p-5 rounded-xl cursor-pointer transition-all duration-200"
-                    style={{ border: `1px solid ${form[key] ? 'rgba(59,130,246,0.25)' : 'rgba(255,255,255,0.06)'}`, background: form[key] ? 'rgba(59,130,246,0.04)' : 'rgba(255,255,255,0.02)' }}>
+                    style={{ border: `1px solid ${form[key] ? 'rgba(59,130,246,0.25)' :consentTouched ? 'rgba(239,68,68,0.35)'   // ← red when untouched after submit
+  : 'rgba(255,255,255,0.06)'}`, background: form[key] ? 'rgba(59,130,246,0.04)' : 'rgba(255,255,255,0.02)' }}>
                     <input type="checkbox" className="checkbox-custom mt-0.5"
-                      checked={form[key] ?? false} onChange={e => update({ [key]: e.target.checked })}/>
+                      checked={form[key] ?? false} onChange={e => {
+                        update({ [key]: e.target.checked });
+                        setConsentTouched(true);
+                      }}/>
                     <div>
                       <div className="flex items-center gap-2 mb-1">
                         <span className="text-sm font-semibold text-white">{title}</span>

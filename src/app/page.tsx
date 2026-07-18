@@ -192,7 +192,7 @@ export default function HomePage() {
             </a>
 
             <div className="hidden md:flex items-center gap-8">
-              {[['#features','Features'],['#how-it-works','How it Works'],['#testimonials','Stories'],['#about','About']].map(([href,label]) => (
+              {[['/products','Shop & Finance'],['#features','Features'],['#how-it-works','How it Works'],['#testimonials','Stories'],['#about','About']].map(([href,label]) => (
                 <a key={label} href={href} className="nav-link">{label}</a>
               ))}
             </div>
@@ -491,7 +491,7 @@ export default function HomePage() {
             </div>
             <div className="grid md:grid-cols-2 gap-4">
               {[
-                { num: '01', title: 'Create your account',     desc: 'Sign up and set up your lending institution profile. No credit card, no commitment.',              code: "auth.signUp({ email, password })" },
+                { num: '01', title: 'Create your account',     desc: 'Sign up and set up your lending institution profile. No credit card, no commitment.',             code: "auth.signUp({ email, password })" },
                 { num: '02', title: 'Register your borrowers', desc: 'Add borrowers with full KYC — name, address, employment, government ID, and consents.',            code: "borrowers.insert({ kyc_data })" },
                 { num: '03', title: 'Issue & schedule loans',  desc: 'Create loan records, set terms and interest rates, and auto-generate the repayment schedule.',       code: "loans.create({ amount, rate, term })" },
                 { num: '04', title: 'Collect & track',         desc: 'Log payments as they arrive. The dashboard updates in real-time and flags overdue accounts.',        code: "payments.record({ amount, date })" },
@@ -552,6 +552,55 @@ export default function HomePage() {
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ══ SHOP & FINANCE TEASER ═══════════════════════════════════ */}
+        <section className="py-20 px-6" style={{ background: 'var(--bg-2)', borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)' }}>
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-14">
+              <div className="section-tag mb-4">// Shop & Finance</div>
+              <h2 className="font-serif mb-4" style={{ fontSize: 'clamp(2rem,4vw,3rem)', color: 'var(--ink)' }}>
+                Get the product now,<br />
+                <span style={{ color: 'var(--blue-mid)', fontStyle: 'italic' }}>pay it off monthly.</span>
+              </h2>
+              <p className="text-sm max-w-xl mx-auto" style={{ color: 'var(--ink-3)' }}>
+                Browse gadgets, appliances, and more from our partner merchants — apply for instant financing based on your credit limit, no cash upfront beyond your down payment.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-5 mb-10">
+              {[
+                { src: 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?q=80&w=800', tag: 'GADGETS', title: 'Samsung Galaxy A55 5G', price: '₱18,999', mo: '₱1,650/mo' },
+                { src: 'https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?q=80&w=800', tag: 'GADGETS', title: 'MacBook Air M2', price: '₱58,999', mo: '₱4,850/mo' },
+                { src: 'https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?q=80&w=800', tag: 'APPLIANCES', title: '2-Door Refrigerator', price: '₱24,999', mo: '₱2,180/mo' },
+              ].map((p) => (
+                <div key={p.title} className="card overflow-hidden">
+                  <div className="relative h-40">
+                    <Image src={p.src} alt={p.title} fill className="object-cover" />
+                    <div className="absolute top-3 left-3">
+                      <span className="font-mono text-xs px-2.5 py-1 rounded-lg"
+                        style={{ background: 'rgba(255,255,255,0.9)', color: 'var(--blue-mid)', border: '1px solid var(--blue-bdr)', backdropFilter: 'blur(8px)' }}>
+                        {p.tag}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="p-5">
+                    <h3 className="font-semibold mb-2 text-sm" style={{ color: 'var(--ink)' }}>{p.title}</h3>
+                    <div className="flex items-end justify-between">
+                      <div className="font-serif text-lg" style={{ color: 'var(--ink)' }}>{p.price}</div>
+                      <div className="font-mono text-xs" style={{ color: 'var(--blue-mid)' }}>as low as {p.mo}</div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="text-center">
+              <a href="/products" className="btn-primary" style={{ padding: '13px 28px', fontSize: '15px' }}>
+                Browse all products →
+              </a>
             </div>
           </div>
         </section>
